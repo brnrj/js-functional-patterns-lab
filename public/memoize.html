@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-sc
+ale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Memoize pattern</title>
+</head>
+
+<body>
+    <script>
+        const memoize = fn => {
+            const cache = new Map();
+            const newFn = (...args) => {
+                const key = JSON.stringify(args);
+                if (cache.has(key)) {
+                    return cache.get(key);
+                }
+                const result = fn(...args);
+                cache.set(key, result);
+                return result;
+            }
+            newFn.clearCache = () => cache.clear();
+            return newFn;
+        }
+
+        const sum = (a, b) => a + b;
+        const memoizedSum = memoize(sum);
+        
+        const factorial = memoize(n => {
+            if (n <= 1) return 1
+            return n * factorial(--n);
+        });
+
+        const requestHandler = res => res.ok ? res.json() : Promise.reject(res.statusText);
+
+        const getNotaFromId = id =>
+            fetch(`http://localhost:3000/notas/${id}`)
+            .then(requestHandler);
+
+           const memoizedGetNotaFromId = memoize(getNotaFromId);
+           
+           memoizedGetNotaFromId(1) // busca da API
+           .then(console.log)
+           .then(() => memoizedGetNotaFromId(2))
+           .then(console.log)
+           .then(() => memoizedGetNotaFromId(1))
+           .then(console.log)
+           .catch(console.log);
+    </script>
+</body

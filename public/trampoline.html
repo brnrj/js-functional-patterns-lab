@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-sc
+ale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Trampoline pattern</title>
+</head>
+
+<body>
+    <script>
+        trampoline = (fn) => {
+            while (typeof fn === 'function') {
+                fn = fn()
+            }
+            return fn;
+        }
+    </script>
+    <script>
+        const showCountDown = (counter) => {
+            if (counter < 0) return;
+            console.log(counter);
+            return () => showCountDown(--counter)
+        }
+        trampoline(showCountDown(20000));
+        
+        const factorial = (acc, n) => {
+            if (n <= 1 ) return acc;
+            return () => factorial(acc * n, --n);
+        }
+
+        console.log(trampoline(factorial(1, 20000)));
+    </script>
+</body>
+
+</html>

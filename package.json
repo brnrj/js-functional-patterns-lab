@@ -1,9 +1,10 @@
 {
-  "name": "project",
+  "name": "js-functional-patterns-lab",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Laboratório de padrões funcionais e assíncronos em JavaScript",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
